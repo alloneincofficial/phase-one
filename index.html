@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090909">
+    <link rel="icon" href="data:,">
+    <title>Phase ONE — Sprint video analysis</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Phase ONE home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>Phase <span class="brand-one">ONE</span></span>
+      </a>
+      <span class="privacy"><span class="privacy-dot"></span> PRIVATE BY DESIGN · VIDEO STAYS ON YOUR DEVICE</span>
+      <a class="github-link" href="README.md">Open source <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">VIDEO SESSION <span id="session-state">· READY</span></p>
+          <h1>Find your <span>next gear.</span></h1>
+          <p class="intro-copy">Review a sprint, mark the moments that matter, and see every split at a glance.</p>
+        </div>
+        <label class="session-label" for="session-name">
+          SESSION NAME
+          <input id="session-name" type="text" maxlength="80" placeholder="e.g. Track session · 100 m">
+        </label>
+      </section>
+
+      <section class="workspace" aria-label="Sprint analysis workspace">
+        <div class="video-column">
+          <div class="video-card">
+            <div class="video-heading">
+              <div><span class="live-dot"></span><span id="video-label">NO VIDEO LOADED</span></div>
+              <label class="upload-button" for="video-file">＋ <span>Choose video</span></label>
+              <input id="video-file" type="file" accept="video/*" hidden>
+            </div>
+            <div class="video-stage" id="video-stage">
+              <div class="empty-state" id="empty-state">
+                <div class="play-symbol" aria-hidden="true">▶</div>
+                <p class="empty-title">Drop in your sprint video</p>
+                <p>MP4, MOV, WebM and other browser-supported formats</p>
+                <label class="browse-button" for="video-file">Browse files</label>
+                <span class="local-note">Your video is opened locally and never uploaded.</span>
+              </div>
+              <video id="video" playsinline preload="metadata" hidden></video>
+            </div>
+            <div class="player-controls">
+              <button id="play-button" class="play-button" type="button" aria-label="Play video" disabled>▶</button>
+              <span id="current-time" class="timecode">00:00.000</span>
+              <input id="scrubber" class="scrubber" type="range" min="0" max="0" step="0.001" value="0" aria-label="Video position" disabled>
+              <span id="duration" class="timecode muted">00:00.000</span>
+              <button id="fullscreen-button" class="icon-button" type="button" aria-label="Toggle fullscreen" disabled>⛶</button>
+            </div>
+            <div class="marker-actions">
+              <p>MARK THE PLAYHEAD</p>
+              <div class="action-buttons">
+                <button class="marker-button start-button" data-marker="Start" type="button" disabled><span>↘</span> Start</button>
+                <button class="marker-button" data-marker="Split" type="button" disabled><span>⌖</span> Add split</button>
+                <button class="marker-button finish-button" data-marker="Finish" type="button" disabled><span>↗</span> Finish</button>
+              </div>
+            </div>
+          </div>
+          <p class="keyboard-hint">TIP <span>Use the scrubber or drag the video timeline to find an exact moment.</span></p>
+        </div>
+
+        <aside class="analysis-card" aria-label="Split analysis">
+          <div class="analysis-heading">
+            <div>
+              <p class="eyebrow">PERFORMANCE</p>
+              <h2>Split analysis</h2>
+            </div>
+            <button id="export-button" class="export-button" type="button" disabled>↓ <span>Export CSV</span></button>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-stat">
+              <span class="stat-label">TOTAL TIME</span>
+              <strong id="total-time">—</strong>
+              <span class="stat-caption">start to finish</span>
+            </div>
+            <div class="summary-stat">
+              <label class="stat-label" for="distance-unit">DISTANCE UNIT</label>
+              <select id="distance-unit" aria-label="Distance unit">
+                <option value="m">METERS</option>
+                <option value="yd">YARDS</option>
+              </select>
+              <span class="stat-caption">for split distances</span>
+            </div>
+          </div>
+
+          <div class="splits-heading">
+            <span>MARKERS <span id="marker-count" class="count-badge">0</span></span>
+            <span class="table-hint">DISTANCE IS OPTIONAL</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">MARKER</th>
+                  <th scope="col">TIME</th>
+                  <th scope="col">SPLIT</th>
+                  <th scope="col">DISTANCE</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="marker-rows"></tbody>
+            </table>
+            <div id="empty-markers" class="empty-markers">
+              <span class="empty-crosshair" aria-hidden="true">⌖</span>
+              <p>No markers yet</p>
+              <span>Load a video, then mark your start, splits and finish.</span>
+            </div>
+          </div>
+          <div class="analysis-footer">
+            <span class="footer-icon" aria-hidden="true">i</span>
+            <span>Average speed is calculated between consecutive markers when both distances are entered.</span>
+          </div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>PHASE ONE</span><span>FREE · OPEN SOURCE · NO ACCOUNT NEEDED</span></footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
